@@ -1,0 +1,115 @@
+{
+  "name": "ado-chat-participant",
+  "displayName": "Azure DevOps Chat Participant",
+  "description": "Chat with Azure DevOps to query work items using @ado in GitHub Copilot Chat",
+  "version": "0.0.1",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Chat"
+  ],
+  "keywords": [
+    "azure devops",
+    "work items",
+    "chat participant",
+    "copilot"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "ado-chat-participant.ado",
+        "name": "ado",
+        "fullName": "Azure DevOps",
+        "description": "Query Azure DevOps work items",
+        "isSticky": true,
+        "commands": [
+          {
+            "name": "workitems",
+            "description": "List my assigned work items"
+          },
+          {
+            "name": "bugs",
+            "description": "List my open bugs"
+          },
+          {
+            "name": "details",
+            "description": "Get details of a work item by ID"
+          },
+          {
+            "name": "search",
+            "description": "Search work items with filters (type, state, assignee)"
+          },
+          {
+            "name": "configure",
+            "description": "Configure Azure DevOps connection settings"
+          }
+        ],
+        "disambiguation": [
+          {
+            "category": "azure_devops",
+            "description": "Questions about Azure DevOps work items, bugs, tasks, user stories, or project tracking",
+            "examples": [
+              "Show me my work items",
+              "List my open bugs",
+              "Get details of bug 123",
+              "What tasks are assigned to me",
+              "Search for active user stories"
+            ]
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "ado-chat-participant.configure",
+        "title": "Configure Azure DevOps Connection",
+        "category": "Azure DevOps"
+      },
+      {
+        "command": "ado-chat-participant.clearCredentials",
+        "title": "Clear Azure DevOps Credentials",
+        "category": "Azure DevOps"
+      }
+    ],
+    "configuration": {
+      "title": "Azure DevOps Chat Participant",
+      "properties": {
+        "ado-chat-participant.organizationUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Azure DevOps organization URL (e.g., https://dev.azure.com/myorg)"
+        },
+        "ado-chat-participant.project": {
+          "type": "string",
+          "default": "",
+          "description": "Azure DevOps project name"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.93.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "node-fetch": "^2.7.0"
+  },
+  "extensionDependencies": [
+    "github.copilot-chat"
+  ]
+}
